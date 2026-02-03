@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#000;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.85)),
+    url("pacar.jpeg") center center / cover no-repeat;
+  z-index:-1;
+}
+
+/* CARD */
+.card{
+  background:rgba(15,15,25,.9);
+  padding:30px;
+  border-radius:25px;
+  max-width:420px;
+  width:90%;
+  text-align:center;
+  animation:fade 1.2s ease;
+}
+
+h1{color:#ff4d6d}
+
+.heart{
+  font-size:65px;
+  margin:15px 0;
+  animation:beat 1s infinite;
+}
+
+p{
+  margin-top:15px;
+  line-height:1.6;
+}
+
+/* BUTTON */
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* GALERI */
+.gallery{
+  margin-top:25px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.gallery img{
+  width:100%;
+  height:110px;
+  object-fit:cover;
+  border-radius:15px;
+  cursor:pointer;
+}
+
+/* MODAL */
+#modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  align-items:center;
+  justify-content:center;
+}
+
+#modal img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  animation:fall linear infinite;
+}
+
+/* ANIMATION */
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh)}
+  to{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<audio id="musik" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>🎉Happy Birthday🎉</h1>
+  <h2>Sayangku cintaku🤍</h2>
+
+  <div class="heart">💖</div>
+
+  <p id="text"></p>
+
+  <button onclick="nextText()">Lanjut 💌</button>
+
+  <div class="gallery">
+    <img src="foto1.jpeg" onclick="openImg(this.src)">
+    <img src="foto2.jpeg" onclick="openImg(this.src)">
+    <img src="foto3.jpeg" onclick="openImg(this.src)">
+    <img src="foto4.jpeg" onclick="openImg(this.src)">
+    <img src="foto5.jpeg" onclick="openImg(this.src)">
+    <img src="foto6.jpeg" onclick="openImg(this.src)">
+  </div>
+</div>
+
+<div id="modal" onclick="this.style.display='none'">
+  <img id="modalImg">
+</div>
+
+<script>
+const pesan=[
+"Hari ini memang hari ulang tahun kamu 🎂",
+"hari di mana dunia kedatangan seseorang yang berarti",
+"dan hari di mana aku ingin mengingat banyak hal",
+"bukan cuma tentang usia yang bertambah",
+"tapi tentang perjalanan yang pernah kita lewati bersama",
+"tentang kita, dengan segala sederhana dan rumitnya",
+"kenangan kita nggak selalu besar atau istimewa",
+"kadang cuma obrolan kecil yang nggak direncanakan",
+"kadang cuma diam tanpa kata",
+"tapi entah kenapa selalu terasa cukup",
+"aku ingat tawa kamu di waktu-waktu tertentu",
+"aku ingat cara kamu bercerita tentang hal sepele",
+"aku ingat bagaimana waktu terasa lebih pelan saat bersama kamu",
+"kenangan itu nggak selalu manis",
+"ada hari di mana kita capek",
+"ada hari di mana kita bingung",
+"bahkan ada hari di mana kita saling diam",
+"tapi semua itu tetap aku simpan",
+"karena itu bagian dari cerita kita",
+"aku belajar banyak dari semua yang kita lewati",
+"belajar tentang sabar",
+"belajar tentang memahami tanpa harus selalu mengerti",
+"belajar menerima keadaan apa adanya",
+"kalau suatu hari nanti kamu merasa ragu pada diri sendiri",
+"aku harap kamu ingat",
+"bahwa kamu pernah jadi alasan seseorang bertahan",
+"bahwa kehadiran kamu pernah berarti besar",
+"di usia baru kamu ini",
+"aku nggak minta hidup kamu selalu mudah",
+"aku cuma berharap hidup kamu selalu punya alasan untuk kuat",
+"semoga kamu lebih sering menemukan bahagia",
+"lebih sering merasa cukup",
+"dan lebih jarang merasa sendirian",
+"kalau suatu hari nanti kita mengingat masa ini",
+"aku ingin kamu tersenyum pelan",
+"bukan karena semuanya sempurna",
+"tapi karena kita pernah berusaha",
+"aku mungkin bukan orang paling hebat di hidup kamu",
+"aku punya banyak kurang",
+"dan aku sering nggak pandai berkata-kata",
+"tapi satu hal yang selalu jujur adalah perasaan aku",
+"aku menyimpan kenangan kita dengan hati-hati",
+"seperti menyimpan sesuatu yang rapuh tapi berharga",
+"dan kalau waktu masih memberi kesempatan",
+"aku ingin menambah lebih banyak cerita",
+"lebih banyak tawa",
+"lebih banyak momen sederhana",
+"yang suatu hari nanti akan kita ingat",
+"sebagai kenangan",
+"yang pernah membuat kita merasa hidup",
+"selamat bertambah usia",
+"terima kasih sudah ada sejauh ini",
+"dan terima kasih sudah menjadi bagian dari cerita aku 🤍"
+];
+let i=0;
+let musikOn=false;
+
+function nextText(){
+  if(!musikOn){
+    document.getElementById("musik").play().catch(()=>{});
+    confetti();
+    musikOn=true;
+  }
+
+  if(i<pesan.length){
+    document.getElementById("text").innerText=pesan[i];
+
+    if(i===pesan.length-1){
+      stopConfetti();
+    }
+
+    i++;
+  }
+}
+
+function openImg(src){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modalImg").src=src;
+}
+
+function confetti(){
+  for(let j=0;j<100;j++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.backgroundColor=`hsl(${Math.random()*360},100%,70%)`;
+    c.style.animationDuration=3+Math.random()*4+"s";
+    document.body.appendChild(c);
+  }
+}
+
+function stopConfetti(){
+  document.querySelectorAll(".confetti").forEach(c=>{
+    c.style.transition="opacity 2.5s";
+    c.style.opacity=0;
+    setTimeout(()=>c.remove(),2600);
+  });
+}
+</script>
+
+</body>
+</html>
